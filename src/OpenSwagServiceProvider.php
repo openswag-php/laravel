@@ -41,11 +41,15 @@ class OpenSwagServiceProvider extends ServiceProvider
     private function registerSingletons(): void
     {
         $this->app->singleton(SpecGenerator::class, function ($app) {
+            /** @var SchemaConverter $converter */
+            $converter = $app->make(SchemaConverter::class);
+
             $generator = new SpecGenerator($app['config']->get('openswag', []));
+            $generator->setSchemaRegistry($converter->getRegistry());
 
             $generator->setRouteProvider(new LaravelRouteProvider(
                 $app['router'],
-                new AttributeReader(),
+                new AttributeReader($converter),
             ));
 
             if ($app['config']->get('openswag.gateway.enabled', false)) {
