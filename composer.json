@@ -12,6 +12,7 @@
     },
     "require-dev": {
         "guzzlehttp/guzzle": "^7.5",
+        "openswag/conformance": "*",
         "orchestra/testbench": "^7.0|^8.0|^9.0|^10.0",
         "pestphp/pest": "^2.0|^3.0",
         "phpunit/phpunit": "^10.0|^11.0"
@@ -33,6 +34,9 @@
         }
     },
     "extra": {
+        "branch-alias": {
+            "dev-master": "1.x-dev"
+        },
         "laravel": {
             "providers": [
                 "OpenSwag\\Laravel\\OpenSwagServiceProvider"
@@ -46,6 +50,13 @@
         {
             "type": "path",
             "url": "../core",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../conformance",
             "options": {
                 "symlink": true
             }
