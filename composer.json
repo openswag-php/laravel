@@ -6,7 +6,7 @@
     "keywords": ["laravel", "openapi", "swagger", "documentation", "scalar"],
     "support": {
         "source": "https://github.com/openswag-php/laravel",
-        "issues": "https://github.com/openswag-php/openapi-php/issues"
+        "issues": "https://github.com/openswag-php/core/issues"
     },
     "require": {
         "php": "^8.1",
